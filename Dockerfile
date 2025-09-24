@@ -1,8 +1,15 @@
-FROM metabase/metabase:latest
+FROM openjdk:21-jdk-slim
 
-# Use the port Render assigns via $PORT
+# Set environment variable for Render
 ENV MB_JETTY_PORT=$PORT
 
+# Expose the Render-assigned port
 EXPOSE $PORT
 
-# Entry point is default for Metabase
+# Download the latest Metabase jar
+ADD https://downloads.metabase.com/v0.52.5/metabase.jar /app/metabase.jar
+
+WORKDIR /app
+
+# Start Metabase using the port Render assigns
+ENTRYPOINT ["java", "-jar", "/app/metabase.jar"]
